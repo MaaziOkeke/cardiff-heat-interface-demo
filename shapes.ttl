@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/heat-interface#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:TimeShape a sh:NodeShape ;
+ sh:targetClass ex:HeatObservation, ex:PowerObservation ;
+ sh:property [ sh:path ex:intervalMinutes ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ; sh:maxInclusive 525600 ] ;
+ sh:property [ sh:path ex:timestamp ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
+   sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ] .
+ex:HeatShape a sh:NodeShape ; sh:targetClass ex:HeatObservation ;
+ sh:property [ sh:path qudt:unit ; sh:hasValue unit:KiloW-HR ; sh:maxCount 1 ] ;
+ sh:property [ sh:path qudt:numericValue ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1e12 ] .
+ex:InputShape a sh:NodeShape ; sh:targetNode ex:syntheticScenario ;
+ sh:property [ sh:path [ sh:inversePath prov:wasDerivedFrom ] ; sh:qualifiedValueShape [ sh:class ex:HeatObservation ] ; sh:qualifiedMinCount 1 ] .
+ex:COPShape a sh:NodeShape ; sh:targetNode ex:cop ;
+ sh:property [ sh:path ex:nominal ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ; sh:maxInclusive 100 ; sh:lessThanOrEquals ex:upper ] ;
+ sh:property [ sh:path ex:lower ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ; sh:maxInclusive 100 ; sh:lessThanOrEquals ex:nominal ] ;
+ sh:property [ sh:path ex:upper ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minExclusive 0 ; sh:maxInclusive 100 ] ;
+ sh:property [ sh:path qudt:unit ; sh:hasValue unit:UNITLESS ; sh:maxCount 1 ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+ex:RuleShape a sh:NodeShape ; sh:targetNode ex:conversion, ex:resampling ;
+ sh:property [ sh:path ex:implementation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+ex:OutputShape a sh:NodeShape ; sh:targetClass ex:PowerObservation ;
+ sh:property [ sh:path qudt:unit ; sh:hasValue unit:KiloW ; sh:maxCount 1 ] ;
+ sh:property [ sh:path qudt:numericValue ; sh:datatype xsd:double ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1e18 ; sh:lessThanOrEquals ex:upper ] ;
+ sh:property [ sh:path ex:lower ; sh:datatype xsd:double ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1e18 ; sh:lessThanOrEquals qudt:numericValue ] ;
+ sh:property [ sh:path ex:upper ; sh:datatype xsd:double ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 1e18 ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class ex:HeatObservation ] ;
+ sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Activity ;
+   sh:node [ sh:property [ sh:path prov:used ; sh:hasValue ex:cop ] ;
+             sh:property [ sh:path prov:used ; sh:hasValue ex:conversion ] ;
+             sh:property [ sh:path prov:used ; sh:hasValue ex:resampling ] ] ] .

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "shaclConforms": true,
+  "rows": 4,
+  "targetMinutes": 30,
+  "thermalEnergy_kWh": 30.0,
+  "electricalEnergy_kWh": 10.0,
+  "uncertainty": "COP sensitivity envelope; not a confidence interval"
+}

@@ -1,0 +1,19 @@
+@prefix ex: <https://example.org/heat-interface#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:syntheticScenario a prov:Entity ; rdfs:label "Illustrative scenario, not measured equipment performance" .
+ex:cop a ex:COPAssumption, prov:Entity ; ex:nominal 3.0 ; ex:lower 2.5 ; ex:upper 3.5 ;
+  qudt:unit unit:UNITLESS ; prov:wasDerivedFrom ex:syntheticScenario .
+ex:conversion a prov:Plan ; ex:implementation "energy-over-hours-over-cop-v1" ;
+  rdfs:label "Electrical kW = thermal interval kWh / interval hours / COP" .
+ex:resampling a prov:Plan ; ex:implementation "uniform-overlap-v1" ;
+  rdfs:label "Uniform source power: split energy by overlap duration; sum energy to aggregate; duration-weighted mean power" .
+ex:heat0 a ex:HeatObservation, prov:Entity ; qudt:numericValue 12.0 ; qudt:unit unit:KiloW-HR ;
+  ex:intervalMinutes 60 ; ex:timestamp "2027-01-01T00:00:00+00:00"^^xsd:dateTime ;
+  prov:wasDerivedFrom ex:syntheticScenario .
+ex:heat1 a ex:HeatObservation, prov:Entity ; qudt:numericValue 18.0 ; qudt:unit unit:KiloW-HR ;
+  ex:intervalMinutes 60 ; ex:timestamp "2027-01-01T01:00:00+00:00"^^xsd:dateTime ;
+  prov:wasDerivedFrom ex:syntheticScenario .

@@ -1,0 +1,114 @@
+@prefix ex: <https://example.org/heat-interface#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:electricity0 a prov:Entity,
+        ex:PowerObservation ;
+    qudt:numericValue 4e+00 ;
+    qudt:unit unit:KiloW ;
+    prov:wasDerivedFrom ex:heat0 ;
+    prov:wasGeneratedBy ex:conversion0 ;
+    ex:intervalMinutes 3e+01 ;
+    ex:lower 3.428571e+00 ;
+    ex:thermalEnergy 6e+00 ;
+    ex:timestamp "2027-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ex:upper 4.8e+00 .
+
+ex:electricity1 a prov:Entity,
+        ex:PowerObservation ;
+    qudt:numericValue 4e+00 ;
+    qudt:unit unit:KiloW ;
+    prov:wasDerivedFrom ex:heat0 ;
+    prov:wasGeneratedBy ex:conversion1 ;
+    ex:intervalMinutes 3e+01 ;
+    ex:lower 3.428571e+00 ;
+    ex:thermalEnergy 6e+00 ;
+    ex:timestamp "2027-01-01T00:30:00+00:00"^^xsd:dateTime ;
+    ex:upper 4.8e+00 .
+
+ex:electricity2 a prov:Entity,
+        ex:PowerObservation ;
+    qudt:numericValue 6e+00 ;
+    qudt:unit unit:KiloW ;
+    prov:wasDerivedFrom ex:heat1 ;
+    prov:wasGeneratedBy ex:conversion2 ;
+    ex:intervalMinutes 3e+01 ;
+    ex:lower 5.142857e+00 ;
+    ex:thermalEnergy 9e+00 ;
+    ex:timestamp "2027-01-01T01:00:00+00:00"^^xsd:dateTime ;
+    ex:upper 7.2e+00 .
+
+ex:electricity3 a prov:Entity,
+        ex:PowerObservation ;
+    qudt:numericValue 6e+00 ;
+    qudt:unit unit:KiloW ;
+    prov:wasDerivedFrom ex:heat1 ;
+    prov:wasGeneratedBy ex:conversion3 ;
+    ex:intervalMinutes 3e+01 ;
+    ex:lower 5.142857e+00 ;
+    ex:thermalEnergy 9e+00 ;
+    ex:timestamp "2027-01-01T01:30:00+00:00"^^xsd:dateTime ;
+    ex:upper 7.2e+00 .
+
+ex:conversion0 a prov:Activity ;
+    prov:used ex:conversion,
+        ex:cop,
+        ex:heat0,
+        ex:resampling .
+
+ex:conversion1 a prov:Activity ;
+    prov:used ex:conversion,
+        ex:cop,
+        ex:heat0,
+        ex:resampling .
+
+ex:conversion2 a prov:Activity ;
+    prov:used ex:conversion,
+        ex:cop,
+        ex:heat1,
+        ex:resampling .
+
+ex:conversion3 a prov:Activity ;
+    prov:used ex:conversion,
+        ex:cop,
+        ex:heat1,
+        ex:resampling .
+
+ex:syntheticScenario a prov:Entity ;
+    rdfs:label "Illustrative scenario, not measured equipment performance" .
+
+ex:conversion a prov:Plan ;
+    rdfs:label "Electrical kW = thermal interval kWh / interval hours / COP" ;
+    ex:implementation "energy-over-hours-over-cop-v1" .
+
+ex:cop a prov:Entity,
+        ex:COPAssumption ;
+    qudt:unit unit:UNITLESS ;
+    prov:wasDerivedFrom ex:syntheticScenario ;
+    ex:lower 2.5 ;
+    ex:nominal 3.0 ;
+    ex:upper 3.5 .
+
+ex:heat0 a prov:Entity,
+        ex:HeatObservation ;
+    qudt:numericValue 12.0 ;
+    qudt:unit unit:KiloW-HR ;
+    prov:wasDerivedFrom ex:syntheticScenario ;
+    ex:intervalMinutes 60 ;
+    ex:timestamp "2027-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:heat1 a prov:Entity,
+        ex:HeatObservation ;
+    qudt:numericValue 18.0 ;
+    qudt:unit unit:KiloW-HR ;
+    prov:wasDerivedFrom ex:syntheticScenario ;
+    ex:intervalMinutes 60 ;
+    ex:timestamp "2027-01-01T01:00:00+00:00"^^xsd:dateTime .
+
+ex:resampling a prov:Plan ;
+    rdfs:label "Uniform source power: split energy by overlap duration; sum energy to aggregate; duration-weighted mean power" ;
+    ex:implementation "uniform-overlap-v1" .
+

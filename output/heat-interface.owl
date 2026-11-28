@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:ex="https://example.org/heat-interface#"
+   xmlns:prov="http://www.w3.org/ns/prov#"
+   xmlns:qudt="http://qudt.org/schema/qudt/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/heat-interface#electricity3">
+    <rdf:type rdf:resource="https://example.org/heat-interface#PowerObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <prov:wasGeneratedBy rdf:resource="https://example.org/heat-interface#conversion3"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#heat1"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.0</qudt:numericValue>
+    <ex:lower rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.142857142857143</ex:lower>
+    <ex:upper rdf:datatype="http://www.w3.org/2001/XMLSchema#double">7.2</ex:upper>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#double">30.0</ex:intervalMinutes>
+    <ex:thermalEnergy rdf:datatype="http://www.w3.org/2001/XMLSchema#double">9.0</ex:thermalEnergy>
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T01:30:00+00:00</ex:timestamp>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#syntheticScenario">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:label>Illustrative scenario, not measured equipment performance</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#heat1">
+    <rdf:type rdf:resource="https://example.org/heat-interface#HeatObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW-HR"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</qudt:numericValue>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</ex:intervalMinutes>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#syntheticScenario"/>
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T01:00:00+00:00</ex:timestamp>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#electricity0">
+    <rdf:type rdf:resource="https://example.org/heat-interface#PowerObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <prov:wasGeneratedBy rdf:resource="https://example.org/heat-interface#conversion0"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#heat0"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.0</qudt:numericValue>
+    <ex:lower rdf:datatype="http://www.w3.org/2001/XMLSchema#double">3.4285714285714284</ex:lower>
+    <ex:upper rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.8</ex:upper>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#double">30.0</ex:intervalMinutes>
+    <ex:thermalEnergy rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.0</ex:thermalEnergy>
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T00:00:00+00:00</ex:timestamp>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#cop">
+    <ex:upper rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.5</ex:upper>
+    <ex:lower rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</ex:lower>
+    <ex:nominal rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</ex:nominal>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#syntheticScenario"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/UNITLESS"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdf:type rdf:resource="https://example.org/heat-interface#COPAssumption"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#heat0">
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T00:00:00+00:00</ex:timestamp>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</ex:intervalMinutes>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#syntheticScenario"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</qudt:numericValue>
+    <rdf:type rdf:resource="https://example.org/heat-interface#HeatObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW-HR"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#electricity2">
+    <rdf:type rdf:resource="https://example.org/heat-interface#PowerObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <prov:wasGeneratedBy rdf:resource="https://example.org/heat-interface#conversion2"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#heat1"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.0</qudt:numericValue>
+    <ex:lower rdf:datatype="http://www.w3.org/2001/XMLSchema#double">5.142857142857143</ex:lower>
+    <ex:upper rdf:datatype="http://www.w3.org/2001/XMLSchema#double">7.2</ex:upper>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#double">30.0</ex:intervalMinutes>
+    <ex:thermalEnergy rdf:datatype="http://www.w3.org/2001/XMLSchema#double">9.0</ex:thermalEnergy>
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T01:00:00+00:00</ex:timestamp>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#conversion0">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#cop"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#conversion"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#resampling"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#heat0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#conversion3">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#cop"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#conversion"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#resampling"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#heat1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#conversion1">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#cop"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#conversion"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#resampling"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#heat0"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#electricity1">
+    <rdf:type rdf:resource="https://example.org/heat-interface#PowerObservation"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <prov:wasGeneratedBy rdf:resource="https://example.org/heat-interface#conversion1"/>
+    <prov:wasDerivedFrom rdf:resource="https://example.org/heat-interface#heat0"/>
+    <qudt:unit rdf:resource="http://qudt.org/vocab/unit/KiloW"/>
+    <qudt:numericValue rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.0</qudt:numericValue>
+    <ex:lower rdf:datatype="http://www.w3.org/2001/XMLSchema#double">3.4285714285714284</ex:lower>
+    <ex:upper rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.8</ex:upper>
+    <ex:intervalMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#double">30.0</ex:intervalMinutes>
+    <ex:thermalEnergy rdf:datatype="http://www.w3.org/2001/XMLSchema#double">6.0</ex:thermalEnergy>
+    <ex:timestamp rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2027-01-01T00:30:00+00:00</ex:timestamp>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#conversion">
+    <ex:implementation>energy-over-hours-over-cop-v1</ex:implementation>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Plan"/>
+    <rdfs:label>Electrical kW = thermal interval kWh / interval hours / COP</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#resampling">
+    <rdfs:label>Uniform source power: split energy by overlap duration; sum energy to aggregate; duration-weighted mean power</rdfs:label>
+    <ex:implementation>uniform-overlap-v1</ex:implementation>
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Plan"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/heat-interface#conversion2">
+    <rdf:type rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#cop"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#conversion"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#resampling"/>
+    <prov:used rdf:resource="https://example.org/heat-interface#heat1"/>
+  </rdf:Description>
+</rdf:RDF>

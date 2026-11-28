@@ -1,0 +1,12 @@
+PREFIX ex: <https://example.org/heat-interface#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?value ?heat ?cop ?copLow ?copHigh ?source ?conversion ?resampling
+WHERE {
+ ex:electricity0 qudt:numericValue ?value ; prov:wasGeneratedBy ?activity ; prov:wasDerivedFrom ?heat .
+ ?activity prov:used ex:cop, ex:conversion, ex:resampling .
+ ex:cop ex:nominal ?cop ; ex:lower ?copLow ; ex:upper ?copHigh ; prov:wasDerivedFrom ?source .
+ ex:conversion rdfs:label ?conversion .
+ ex:resampling rdfs:label ?resampling .
+}

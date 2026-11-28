@@ -1,0 +1,5 @@
+timestamp,intervalMinutes,thermalEnergy_kWh,electricalDemand_kW,lower_kW,upper_kW,sourceObservations
+2027-01-01T00:00:00+00:00,30,6.0,4.0,3.4285714285714284,4.8,https://example.org/heat-interface#heat0
+2027-01-01T00:30:00+00:00,30,6.0,4.0,3.4285714285714284,4.8,https://example.org/heat-interface#heat0
+2027-01-01T01:00:00+00:00,30,9.0,6.0,5.142857142857143,7.2,https://example.org/heat-interface#heat1
+2027-01-01T01:30:00+00:00,30,9.0,6.0,5.142857142857143,7.2,https://example.org/heat-interface#heat1
